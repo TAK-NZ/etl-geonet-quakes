@@ -9,6 +9,10 @@
 - :tada: when adding new features
 
 ## Version History
+### v1.3.4
+- :bug: Submit features with the `default` Output schema, so CloudTAK styles them with the layer's Field Mappings instead of the legacy Styles. Without a `schema`, `@tak-ps/etl` posts to the legacy `/layer/<id>/cot` endpoint, which only applies the layer's Styles and ignores its Mappings. The task publishes a single unnamed Output schema, which `@tak-ps/etl` exposes as `default`
+- :rocket: **Action required:** a layer that styled this ETL with the legacy Styles needs an equivalent default Mapping (schema `default`, destination `CoreFeature`, here `{"marti":{"archive":false},"point":{"rotate":true}}`) before it upgrades. Features without a matching Mapping are still delivered as CoT, but unstyled
+- :white_check_mark: Test that features are posted to `/api/connection/<id>/submit` with the schema, and that the task publishes it
 
 ### v1.3.3
 - :arrow_up: Update `@tak-ps/etl` to `^11.4.0`. CloudTAK v14 requires ETLs to be on ETL-Base v11 or higher. v11 publishes Output schemas as named schemas, so this task needed no change for that, and the release also works with CloudTAK v13
