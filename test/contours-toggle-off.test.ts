@@ -12,7 +12,7 @@ const fakeLayer = {
     id: 1,
     created: new Date().toISOString(),
     updated: new Date().toISOString(),
-    connection: null,
+    connection: 1,
     username: null,
     uuid: 'test-uuid',
     permissions: [],
@@ -48,6 +48,7 @@ const fakeLayer = {
 };
 
 const posted: Array<{ properties: Record<string, unknown> }> = [];
+const submissions: Array<{ url: string; schema?: string }> = [];
 const server = createServer((req, res) => {
     if (req.method === 'GET' && req.url === '/api/layer/1') {
         res.writeHead(200, { 'content-type': 'application/json' });
@@ -55,11 +56,13 @@ const server = createServer((req, res) => {
         return;
     }
 
-    if (req.method === 'POST' && req.url?.startsWith('/api/layer/1/cot')) {
+    if (req.method === 'POST' && req.url?.startsWith('/api/connection/1/submit')) {
         let raw = '';
         req.on('data', chunk => { raw += chunk; });
         req.on('end', () => {
-            posted.push(...JSON.parse(raw).features);
+            const body = JSON.parse(raw);
+            submissions.push({ url: req.url ?? '', schema: body.schema });
+            posted.push(...body.features);
             res.writeHead(200, { 'content-type': 'application/json' });
             res.end(JSON.stringify({ status: 'ok' }));
         });
@@ -130,6 +133,10 @@ test('Include Shaking Contours defaults to false, so control() makes zero contou
     server.close();
 });
 
+test('Features are submitted to the connection with the default Output schema, so Field Mappings apply', () => {
+    assert.ok(submissions.length > 0, 'a submission reached /api/connection/1/submit, not the legacy /cot endpoint');
+    for (const submission of submissions) assert.equal(submission.schema, 'default');
+});
 test('Earthquake points are submitted with marti_archive false', () => {
     assert.ok(posted.length > 0, 'a feature was submitted');
     for (const feat of posted) {

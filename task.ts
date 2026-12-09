@@ -3,6 +3,11 @@ import { fetch } from '@tak-ps/etl';
 import ETL, { Event, SchemaType, handler as internal, local, InvocationType, DataFlowType } from '@tak-ps/etl';
 import type { Feature, LineString, MultiLineString, Position } from 'geojson';
 
+// The task publishes a single unnamed Output schema, which @tak-ps/etl exposes under this id.
+// A submission that names it is styled by the layer's CloudTAK Field Mappings for it; one that
+// does not is posted to the legacy /cot endpoint, which only applies the layer's legacy Styles
+export const OUTPUT_SCHEMA_ID = 'default';
+
 // MMI icon mapping
 const MMI_ICONS: Record<number, string> = {
     1: 'bb4df0a6-ca8d-4ba8-bb9e-3deb97ff015e:NaturalHazards/NH.25A.EarthquakeWeak.png',
@@ -417,7 +422,7 @@ export default class Task extends ETL {
                 features
             };
             console.log(`ok - fetched ${features.length} earthquakes`);
-            await this.submit(fc as unknown as Parameters<typeof this.submit>[0]);
+            await this.submit({ ...fc, schema: OUTPUT_SCHEMA_ID } as unknown as Parameters<typeof this.submit>[0]);
         } catch (error) {
             console.error(`Error in ETL process: ${error instanceof Error ? error.message : String(error)}`);
             throw error;
