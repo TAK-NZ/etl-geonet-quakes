@@ -13,7 +13,7 @@
     "license": "AGPL-3.0-only",
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@tak-ps/node-cot": "^14.69.0",
+        "@tak-ps/node-cot": "^14.72.0",
         "@types/geojson": "^7946.0.16",
         "eslint": "^10.17.0",
         "ts-node": "^10.9.2",

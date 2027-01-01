@@ -13,6 +13,8 @@
 - :arrow_up: Update `@tak-ps/node-cot` from 14.63.0 to 14.69.0. A `uid:folder/name.png` icon, such as the earthquake icons, is still written as `iconsetpath="uid/folder/name.png"`, which the existing tests and a manual `CoTParser.from_geojson` check confirm
 - :arrow_up: Update the other dependencies: `@tak-ps/etl` 11.6.0, `eslint` 10.17.0, `tsx` 4.23.18 and `typescript-eslint` 8.79.0, and raise the ranges in `package.json` to match. A lockfile refresh also moves the transitive `minimatch` to 11.0.31, which clears GHSA-p9q2-3w37-w9wr. `npm audit` and `npm audit --production` report 0 vulnerabilities. `typescript` stays on 6.0.3, as `typescript-eslint` requires below 6.1.0
 - :rocket: Use Node.js 26 for the Lambda base image (`public.ecr.aws/lambda/nodejs:26`) and the lint and deploy workflows, as in `etl-aprs`
+- :pencil2: Update the licence notice in the README
+- :arrow_up: Update `@tak-ps/node-cot` to 14.72.0 and the other dependencies within their ranges. `npm audit` reports 0 vulnerabilities
 ### v1.3.4
 - :bug: Submit features with the `default` Output schema, so CloudTAK styles them with the layer's Field Mappings instead of the legacy Styles. Without a `schema`, `@tak-ps/etl` posts to the legacy `/layer/<id>/cot` endpoint, which only applies the layer's Styles and ignores its Mappings. The task publishes a single unnamed Output schema, which `@tak-ps/etl` exposes as `default`
 - :rocket: **Action required:** a layer that styled this ETL with the legacy Styles needs an equivalent default Mapping (schema `default`, destination `CoreFeature`, here `{"marti":{"archive":false},"point":{"rotate":true}}`) before it upgrades. Features without a matching Mapping are still delivered as CoT, but unstyled
